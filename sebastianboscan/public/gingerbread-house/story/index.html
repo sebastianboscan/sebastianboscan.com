@@ -29,6 +29,7 @@ h1{font-size:clamp(44px,8vw,86px)}h1 em{color:var(--gold);font-weight:600}
 .pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--snow);background:var(--red);color:#fff;font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 0 0 6px rgba(227,38,59,.35)}
 .pin[aria-pressed=true]{background:var(--gold);color:var(--night);box-shadow:0 0 0 8px rgba(242,182,50,.45)}
 .pin:focus-visible,.ch:focus-visible{outline:3px dashed var(--gold);outline-offset:4px}
+.pitch{padding-block:8px 28px}.pitch p{font-size:19px;color:var(--soft);max-width:38em;margin:14px 0 0}.pitch p:nth-last-child(2){color:var(--snow);font-weight:700;font-size:21px}.pitch .tap{font-family:Caveat,cursive;font-size:28px;color:var(--ice)}
 section{padding-block:clamp(40px,6vw,80px)}
 .chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:28px}
 .ch{background:var(--night2);border:2px solid #2c4470;border-radius:8px 24px 12px 28px;padding:22px;scroll-margin-top:20px}
@@ -45,10 +46,11 @@ footer a{color:var(--snow)}
 <canvas class="snowfall" id="snow" aria-hidden="true"></canvas>
 <header class="wrap top"><a href="/gingerbread-house">Gingerbread house in 30</a><a href="/gingerbread-house/app">Build your own</a></header>
 <main>
+<section class="pitch"><div class="wrap"><div class="kick">to the judges,</div><h1>Why <em>our house</em> should win.</h1><p>We built this house in under 30 minutes, and it's tougher than it looks. Mid-build, a teammate tested it with his fist. The house didn't move. His hand did.</p><p>Then we made it beautiful. Every icicle on the eaves is hand-piped. The roof is a white icing lattice studded with blue snowflakes, like fresh snow on shingles. A row of red and green candy trees lines the base, and a little gold gingerbread crew stands on the front walk.</p><p>And we didn't stop at the house. We built an app that walks anyone through making one in 30 minutes, a version that runs on Meta Ray-Ban Display glasses, and a website to show it off.</p><p>Strong walls, a beautiful build, and tech nobody else brought. That's why we should win.</p><p class="tap">Now tap the pins on our house to hear its story &darr;</p></div></section>
 <div class="wrap hero">
   <div>
     <div class="kick">a tale, mostly true in spirit</div>
-    <h1>The tale of <em>Frostwick Cottage</em></h1>
+    <h2 style="font-size:clamp(40px,7vw,72px)">The tale of <em style="color:var(--gold)">Frostwick Cottage</em></h2>
     <p class="lede">Four inches tall, built in one sitting, and home to the bravest gingerbread family on the table. Tap the pins on the photo to hear its story.</p>
     <span class="made">(we made this story up. the house is real.)</span>
   </div>
