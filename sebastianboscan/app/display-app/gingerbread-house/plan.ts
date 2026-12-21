@@ -42,3 +42,25 @@ export const PLANS: Readonly<Record<Mode, { readonly label: string; readonly ste
     ],
   },
 };
+
+export type StorySlide = {
+  readonly kicker?: string;
+  readonly title?: string;
+  readonly text?: string;
+  readonly photo?: boolean;
+};
+
+// "Our house" pages: the contest pitch, then the tale of Frostwick Cottage.
+// Keep in step with public/gingerbread-house/index.html and story/index.html.
+export const STORY: readonly StorySlide[] = [
+  { kicker: "Frostwick Cottage", title: "Our house", photo: true },
+  { kicker: "Why we should win", text: "We built this house in under 30 minutes, and it's tougher than it looks. Mid-build, a teammate tested it with his fist. The house didn't move. His hand did." },
+  { kicker: "Why we should win", text: "Every icicle on the eaves is hand-piped. The roof is a white icing lattice studded with blue snowflakes. Red and green candy trees line the base, and a gold gingerbread crew stands on the front walk." },
+  { kicker: "Why we should win", text: "We also built an app that walks anyone through it in 30 minutes, this version for Meta Ray-Ban Display, and a website. Strong walls, a beautiful build, and tech nobody else brought." },
+  { kicker: "The tale · 1", title: "The snowflake roof", text: "Grandma Crumb piped the lattice on the coldest night of the year, with a snowflake at every crossing so the stars know where to land." },
+  { kicker: "The tale · 2", title: "The Great Drip", text: "The icing bag sneezed. Instead of wiping it away, the family declared it architecture. Each icicle is named after a winter storm." },
+  { kicker: "The tale · 3", title: "The arched door", text: "Framed in icing so it never squeaks. It opens only for guests who knock two quick taps, one slow." },
+  { kicker: "The tale · 4", title: "The Crumb family", text: "The gold Crumbs wait on the walkway for the first carolers. They haven't moved since the icing set, which they call a personal record." },
+  { kicker: "The tale · 5", title: "The candy-tree garden", text: "One red or green tree for every holiday spent together. The red ones taste like cherries if you believe hard enough." },
+  { kicker: "The tale · 6", title: "The walls that held", text: "Propped by cans, tested by a fist, never once did a wall slide. Patience and thick icing can hold up a whole winter." },
+];

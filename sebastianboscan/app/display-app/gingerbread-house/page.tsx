@@ -1,14 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { GOAL_MINUTES, PLANS, type Mode } from "./plan";
+import { GOAL_MINUTES, PLANS, STORY, type Mode } from "./plan";
 
 const FRAME_SIZE = 600;
 const STORAGE_KEY = "gingerbread-glasses-v1";
 const GOAL_MS = GOAL_MINUTES * 60_000;
 const MODES: readonly Mode[] = ["kit", "graham"];
 
-type View = "pick" | "step" | "done";
+type View = "pick" | "step" | "done" | "story";
+const PICK_COUNT = MODES.length + 1; // last entry opens the story of our house
 
 type BuildState = {
   readonly view: View;
@@ -47,7 +48,7 @@ function isBuildState(v: unknown): v is BuildState {
   const s = v as Record<string, unknown>;
   return (
     (s.mode === "kit" || s.mode === "graham") &&
-    (s.view === "pick" || s.view === "step" || s.view === "done") &&
+    (s.view === "pick" || s.view === "step" || s.view === "done" || s.view === "story") &&
     Number.isInteger(s.step) &&
     (s.step as number) >= 0 &&
     (s.step as number) < PLANS[s.mode as Mode].steps.length &&
@@ -100,6 +101,7 @@ export default function GingerbreadGlasses() {
   const [state, setState] = useState<BuildState>(() => freshState("kit"));
   const [now, setNow] = useState(0);
   const [pickIndex, setPickIndex] = useState(0);
+  const [storyIndex, setStoryIndex] = useState(0);
   const loaded = useRef(false);
   const announced = useRef("");
 
@@ -155,8 +157,13 @@ export default function GingerbreadGlasses() {
       setNow(t);
       setState((s) => {
         const steps = PLANS[s.mode].steps;
+        if (s.view === "story") {
+          if (key === "ArrowLeft" && storyIndex === 0) return { ...s, view: "pick" };
+          return s;
+        }
         if (s.view === "pick") {
           if (key !== "Enter") return s;
+          if (pickIndex === MODES.length) return { ...s, view: "story" };
           // Picking the plan that's already under way goes back to it; the other plan starts fresh.
           if (s.ovAcc > 0 && MODES[pickIndex] === s.mode) return { ...s, view: "step" };
           return freshState(MODES[pickIndex], "step");
@@ -180,7 +187,7 @@ export default function GingerbreadGlasses() {
         return s;
       });
     },
-    [pickIndex],
+    [pickIndex, storyIndex],
   );
 
   useEffect(() => {
@@ -190,14 +197,24 @@ export default function GingerbreadGlasses() {
       e.preventDefault();
       if (e.repeat) return;
       if (state.view === "pick" && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
-        setPickIndex((i) => (i + (e.key === "ArrowDown" ? 1 : MODES.length - 1)) % MODES.length);
+        setPickIndex((i) => (i + (e.key === "ArrowDown" ? 1 : PICK_COUNT - 1)) % PICK_COUNT);
+        return;
+      }
+      if (state.view === "pick" && e.key === "Enter" && pickIndex === MODES.length) setStoryIndex(0);
+      if (state.view === "story" && e.key !== "ArrowLeft") {
+        if (e.key === "ArrowRight" || e.key === "Enter" || e.key === "ArrowDown") setStoryIndex((i) => Math.min(STORY.length - 1, i + 1));
+        else if (e.key === "ArrowUp") setStoryIndex((i) => Math.max(0, i - 1));
+        return;
+      }
+      if (state.view === "story" && e.key === "ArrowLeft" && storyIndex > 0) {
+        setStoryIndex((i) => i - 1);
         return;
       }
       act(e.key);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [state.view, act]);
+  }, [state.view, act, storyIndex, pickIndex]);
 
   return (
     <div className="min-h-screen w-full bg-black flex flex-col items-center justify-center font-mono text-white">
@@ -206,6 +223,11 @@ export default function GingerbreadGlasses() {
           <PickView
             selectedIndex={pickIndex}
             onSelect={setPickIndex}
+            onStory={() => {
+              setPickIndex(MODES.length);
+              setStoryIndex(0);
+              setState((s) => ({ ...s, view: "story" }));
+            }}
             onEnter={(i) => {
               setPickIndex(i);
               setState((s) => (s.ovAcc > 0 && MODES[i] === s.mode ? { ...s, view: "step" } : freshState(MODES[i], "step")));
@@ -216,6 +238,7 @@ export default function GingerbreadGlasses() {
         {state.view === "step" && (
           <StepView state={state} now={now} left={left} timeUp={timeUp} onKey={act} />
         )}
+        {state.view === "story" && <StoryView index={storyIndex} />}
         {state.view === "done" && <DoneView final={state.final} label={plan.label} onAgain={() => act("Enter")} />}
       </DisplayFrame>
     </div>
@@ -256,19 +279,21 @@ function PickView({
   selectedIndex,
   onSelect,
   onEnter,
+  onStory,
   resumeMode,
 }: {
   readonly selectedIndex: number;
   readonly onSelect: (i: number) => void;
   readonly onEnter: (i: number) => void;
+  readonly onStory: () => void;
   readonly resumeMode: Mode | null;
 }) {
   return (
     <>
       <PanelHeader label="GINGERBREAD // 30 MIN" />
-      <div className="px-6 pt-2 pb-4">
-        <h1 className="text-[30px] leading-tight tracking-wide text-white font-bold">GINGERBREAD HOUSE</h1>
-        <p className="text-[17px] text-gray-200 mt-1">Pick what you&apos;re building with. Plan: 28 min.</p>
+      <div className="px-6 pt-1 pb-3">
+        <h1 className="text-[28px] leading-tight tracking-wide text-white font-bold">GINGERBREAD HOUSE</h1>
+        <p className="text-[17px] text-gray-200 mt-1">Pick a 28-min plan, or see our house.</p>
       </div>
       <ul className="flex-1 flex flex-col px-6 gap-3">
         {MODES.map((m, i) => {
@@ -295,6 +320,24 @@ function PickView({
             </li>
           );
         })}
+        <li>
+          <button
+            type="button"
+            onMouseEnter={() => onSelect(MODES.length)}
+            onClick={onStory}
+            className={`w-full flex items-center gap-4 px-4 text-left border transition-colors ${
+              selectedIndex === MODES.length
+                ? "border-white bg-white/10 text-white shadow-[0_0_18px_rgba(255,255,255,0.35)]"
+                : "border-white/20 text-gray-300"
+            }`}
+            style={{ minHeight: 88 }}
+          >
+            <span className={`text-[22px] w-6 inline-block ${selectedIndex === MODES.length ? "text-white" : "text-white/30"}`}>
+              {selectedIndex === MODES.length ? "▸" : ""}
+            </span>
+            <span className="text-[22px] tracking-[0.2em]">OUR HOUSE</span>
+          </button>
+        </li>
       </ul>
       {resumeMode && (
         <p className="px-6 pb-2 text-[16px] text-gray-200">The other plan starts a new build.</p>
@@ -392,6 +435,37 @@ function DoneView({ final, label, onAgain }: { readonly final: number; readonly 
         </button>
       </div>
       <PanelFooter>[⏎] NEW BUILD &nbsp; [←] LAST STEP</PanelFooter>
+    </>
+  );
+}
+
+function StoryView({ index }: { readonly index: number }) {
+  const slide = STORY[index];
+  return (
+    <>
+      <PanelHeader
+        label={`OUR HOUSE ${String(index + 1).padStart(2, "0")} / ${String(STORY.length).padStart(2, "0")}`}
+      />
+      <div className="px-6 pb-3 flex-1 flex flex-col min-h-0">
+        {slide.kicker && <p className="text-[16px] tracking-[0.2em] uppercase text-gray-200">{slide.kicker}</p>}
+        {slide.title && <h2 className="text-[26px] font-bold leading-tight text-white mt-1">{slide.title}</h2>}
+        {slide.photo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src="/gingerbread-house/frostwick.jpg"
+            alt="Our finished gingerbread house with icing icicles, a snowflake lattice roof and candy trees"
+            className="mt-3 flex-1 min-h-0 w-full object-contain"
+          />
+        ) : (
+          <p className="text-[21px] leading-snug text-gray-100 mt-3">{slide.text}</p>
+        )}
+        <div className="mt-auto pt-3 flex items-center justify-center gap-2">
+          {STORY.map((_, i) => (
+            <span key={i} className={`h-1.5 ${i === index ? "w-6 bg-white" : "w-2 bg-white/30"}`} />
+          ))}
+        </div>
+      </div>
+      <PanelFooter>{index === 0 ? "[→] NEXT  [←] MENU" : "[←→] PAGE"}</PanelFooter>
     </>
   );
 }
