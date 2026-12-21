@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tale of Frostwick Cottage</title>
+<meta name="description" content="A made-up tale of Frostwick Cottage, a tiny gingerbread house with icicle eaves, a snowflake lattice roof and a garden of candy trees.">
+<meta property="og:image" content="https://sebastianboscan.com/gingerbread-house/frostwick.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Caveat:wght@700&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#0f1d33;--night2:#17294a;--snow:#f7fbff;--soft:#c9d8ee;--ice:#8fd3ff;--red:#e3263b;--gold:#f2b632}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--night);color:var(--snow);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(18px,5vw)}
+.snowfall{position:fixed;inset:0;pointer-events:none;z-index:0}
+header,main,footer{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;gap:12px;padding-block:14px;font-weight:700}
+.top a{color:var(--soft);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center;padding-block:10px 48px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kick{font-family:Caveat,cursive;font-size:30px;color:var(--ice)}
+h1{font-size:clamp(44px,8vw,86px)}h1 em{color:var(--gold);font-weight:600}
+.lede{font-size:19px;color:var(--soft);max-width:32em}
+.photo{position:relative;border:12px solid var(--snow);border-bottom-width:56px;transform:rotate(2deg);box-shadow:12px 16px 0 rgba(0,0,0,.4);background:var(--snow)}
+.photo img{display:block;width:100%;height:auto}
+.photo figcaption{position:absolute;left:8px;right:8px;bottom:-48px;font-family:Caveat,cursive;font-size:26px;color:var(--night)}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--snow);background:var(--red);color:#fff;font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 0 0 6px rgba(227,38,59,.35)}
+.pin[aria-pressed=true]{background:var(--gold);color:var(--night);box-shadow:0 0 0 8px rgba(242,182,50,.45)}
+.pin:focus-visible,.ch:focus-visible{outline:3px dashed var(--gold);outline-offset:4px}
+section{padding-block:clamp(40px,6vw,80px)}
+.chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:28px}
+.ch{background:var(--night2);border:2px solid #2c4470;border-radius:8px 24px 12px 28px;padding:22px;scroll-margin-top:20px}
+.ch.on{border-color:var(--gold);box-shadow:6px 7px 0 var(--gold)}
+.ch .n{font-family:Caveat,cursive;font-size:40px;color:var(--ice);line-height:1}
+.ch h2{font-size:28px;margin:6px 0 10px}
+.ch p{margin:0}
+.made{font-family:Caveat,cursive;font-size:28px;color:var(--gold);transform:rotate(-2deg);display:inline-block}
+footer{padding-block:30px 50px;color:var(--soft);font-size:15px}
+footer a{color:var(--snow)}
+</style>
+</head>
+<body>
+<canvas class="snowfall" id="snow" aria-hidden="true"></canvas>
+<header class="wrap top"><a href="/gingerbread-house">Gingerbread house in 30</a><a href="/gingerbread-house/app">Build your own</a></header>
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="kick">a tale, mostly true in spirit</div>
+    <h1>The tale of <em>Frostwick Cottage</em></h1>
+    <p class="lede">Four inches tall, built in one sitting, and home to the bravest gingerbread family on the table. Tap the pins on the photo to hear its story.</p>
+    <span class="made">(we made this story up. the house is real.)</span>
+  </div>
+  <figure class="photo" id="photo">
+    <img src="/gingerbread-house/frostwick.jpg" alt="A finished gingerbread house with icing icicles on the eaves, a white lattice roof dotted with blue snowflake candies, red and green tree candies along the base and gold gingerbread-man candies on the snowy walkway">
+    <figcaption>Frostwick Cottage, winter 2026</figcaption>
+  </figure>
+</div>
+<section><div class="wrap">
+  <h2 style="font-size:clamp(34px,6vw,58px)">Six chapters, one cottage.</h2>
+  <div class="chapters" id="chapters"></div>
+</div></section>
+</main>
+<footer class="wrap">Built with the <a href="/gingerbread-house/app">Gingerbread house in 30</a> app. The cottage is real; the Crumb family is fiction.</footer>
+<script>
+{
+const CH = [
+  { x: 66, y: 28, t: "The snowflake roof", p: "Grandma Crumb piped the lattice by hand on the coldest night of the year, then pressed a blue snowflake into every crossing so the stars would know where to land. Locals say the roof hums faintly when it snows." },
+  { x: 28, y: 40, t: "The Great Drip", p: "The icicles were not planned. During the Great Drip, the icing bag sneezed, and instead of wiping it away, the family declared it architecture. Each icicle is now named after a winter storm." },
+  { x: 33, y: 60, t: "The arched door", p: "The door is framed in icing so it never squeaks. It has opened only for guests who knock in rhythm: two quick taps, one slow. Nobody remembers who set the rule, but everybody follows it." },
+  { x: 17, y: 74, t: "The Crumb family", p: "On the walkway stand all six Crumbs, gold from head to toe, waiting for the first carolers of the season. They have stood there since the icing set, which they consider a personal record." },
+  { x: 66, y: 73, t: "The candy-tree garden", p: "Red and green trees line every wall. The Crumbs planted one for each holiday they spent together, and they insist the red ones taste like cherries if you believe hard enough." },
+  { x: 82, y: 52, t: "The walls that held", p: "Built from a kit in under 30 minutes, propped up by cans, and never once did a wall slide. Frostwick Cottage is proof that patience and thick icing can hold up a whole winter." }
+];
+const fig = document.getElementById("photo"), list = document.getElementById("chapters");
+list.innerHTML = CH.map((c, i) => `<article class="ch" id="ch${i}"><div class="n">${i + 1}</div><h2>${c.t}</h2><p>${c.p}</p></article>`).join("");
+fig.insertAdjacentHTML("beforeend", CH.map((c, i) => `<button type="button" class="pin" data-i="${i}" style="left:${c.x}%;top:${c.y}%" aria-pressed="false" aria-label="Chapter ${i + 1}: ${c.t}">${i + 1}</button>`).join(""));
+fig.addEventListener("click", e => {
+  const b = e.target.closest(".pin"); if (!b) return;
+  const i = b.dataset.i;
+  fig.querySelectorAll(".pin").forEach(p => p.setAttribute("aria-pressed", String(p === b)));
+  document.querySelectorAll(".ch").forEach(c => c.classList.toggle("on", c.id === "ch" + i));
+  document.getElementById("ch" + i).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+});
+const cv = document.getElementById("snow"), ctx = cv.getContext("2d");
+let flakes = [];
+function size() { cv.width = innerWidth; cv.height = innerHeight; flakes = Array.from({ length: Math.min(90, Math.floor(innerWidth / 12)) }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: 1 + Math.random() * 2.5, s: .4 + Math.random() * 1.1 })); }
+size(); addEventListener("resize", size);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function draw() {
+  ctx.clearRect(0, 0, cv.width, cv.height); ctx.fillStyle = "rgba(255,255,255,.8)";
+  for (const f of flakes) { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill(); if (!still) { f.y += f.s; f.x += Math.sin(f.y / 40) * .3; if (f.y > cv.height + 5) { f.y = -5; f.x = Math.random() * cv.width; } } }
+  if (!still) requestAnimationFrame(draw);
+}
+draw();
+}
+</script>
+</body>
+</html>

@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/gingerbread-house", destination: "/gingerbread-house/index.html" },
       { source: "/gingerbread-house/app", destination: "/gingerbread-house/app/index.html" },
+      { source: "/gingerbread-house/story", destination: "/gingerbread-house/story/index.html" },
     ];
   },
 };
