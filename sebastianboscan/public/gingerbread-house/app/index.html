@@ -20,6 +20,12 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,-appl
 h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
 button{font:inherit;color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+.pitch{background:#2a1309;color:#fffaf3;padding-block:22px 26px}
+.pitch .g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px 32px;align-items:center}
+@media(max-width:700px){.pitch .g{grid-template-columns:minmax(0,1fr)}}
+.pitch h2{font-size:clamp(30px,6vw,44px);color:#f2b632}
+.pitch p{margin:10px 0 0;color:#f3e3d3}.pitch p:last-child{color:#fffaf3;font-weight:800}
+.pitch img{width:100%;height:auto;border-radius:16px;display:block;border:6px solid #fffaf3;transform:rotate(2deg)}
 header.top{background:var(--band);color:var(--bandink);padding-block:18px 0}
 .titlerow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
 h1{font-size:clamp(30px,6vw,46px)}
@@ -105,6 +111,7 @@ footer{background:var(--band);color:var(--bandink);padding-block:18px;font-size:
 </style>
 </head>
 <body>
+<section class="pitch" aria-labelledby="pitchH"><div class="wrap g"><div><h2 id="pitchH">Why our house should win</h2><p>We built this house in under 30 minutes, and it's tougher than it looks. Mid-build, a teammate tested it with his fist. The house didn't move. His hand did.</p><p>Then we made it beautiful. Every icicle on the eaves is hand-piped. The roof is a white icing lattice studded with blue snowflakes, like fresh snow on shingles. A row of red and green candy trees lines the base, and a little gold gingerbread crew stands on the front walk.</p><p>And we didn't stop at the house. We built an app that walks anyone through making one in 30 minutes, a version that runs on Meta Ray-Ban Display glasses, and a website to show it off.</p><p>Strong walls, a beautiful build, and tech nobody else brought. That's why we should win.</p></div><img src="/gingerbread-house/frostwick.jpg" width="883" height="900" alt="Our finished gingerbread house, with icing icicles, a white lattice roof dotted with blue snowflakes, red and green candy trees along the base and gold gingerbread-man candies on the walkway"></div></section>
 <header class="top">
   <div class="wrap">
     <div class="titlerow">
