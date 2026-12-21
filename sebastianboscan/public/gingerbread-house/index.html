@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gingerbread house in 30</title>
+<title>Our gingerbread house</title>
 <meta name="description" content="A step-by-step app for building a gingerbread house in under 30 minutes, from a store kit or graham crackers, with a timer for every step. On your phone or Meta Ray-Ban Display glasses.">
 <meta property="og:title" content="Gingerbread house in 30">
 <meta property="og:description" content="Build a gingerbread house in under 30 minutes, one timed step at a time.">
@@ -40,6 +40,14 @@ h1 em{font-style:italic;font-weight:600;color:var(--gold)}
 .tape{position:absolute;width:110px;height:32px;background:rgba(255,236,190,.75);top:-14px;left:50%;transform:translateX(-50%) rotate(-6deg)}
 .sprinkles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .sprinkles svg{width:100%;height:100%}
+.pitch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center;padding-block:24px 56px;position:relative}
+@media(max-width:820px){.pitch{grid-template-columns:minmax(0,1fr)}}
+.why{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.why li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;align-items:start}
+.why .hand{font-size:34px;line-height:1;color:var(--gold)}
+.why b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:22px;line-height:1.2}
+.why span.t{color:var(--soft)}
+.hero.solo{grid-template-columns:minmax(0,1fr);border-top:2px dashed rgba(255,250,243,.25);padding-top:48px}
 section{padding-block:clamp(48px,7vw,96px);position:relative}
 .icing{background:var(--icing);color:var(--choc)}
 .icing .hand{color:var(--red)}
@@ -91,10 +99,29 @@ footer .hand{font-size:34px;color:var(--icing)}
 </header>
 
 <main>
-<div class="wrap hero">
+<div class="wrap pitch">
+  <div>
+    <span class="hand" style="font-size:30px">to the judges,</span>
+    <h1>Why <em>our house</em> should win.</h1>
+    <ul class="why">
+      <li><span class="hand">1</span><div><b>Icicles on every eave</b><span class="t">Hand-piped drips run down both sides, long and short, like the roof is mid-thaw.</span></div></li>
+      <li><span class="hand">2</span><div><b>A lattice roof full of snowflakes</b><span class="t">Crisscrossed icing with a blue snowflake at the crossings, and a candy ridge along the top.</span></div></li>
+      <li><span class="hand">3</span><div><b>A candy-tree garden</b><span class="t">Red and green trees planted all the way around the base, in fresh snow.</span></div></li>
+      <li><span class="hand">4</span><div><b>A gold welcome crew</b><span class="t">A little crowd of gingerbread people waits on the snowy walk by the front door.</span></div></li>
+      <li><span class="hand">5</span><div><b>Bare walls to finished in about 15 minutes</b><span class="t">Our photos of the plain house and the decorated one were taken about 15 minutes apart.</span></div></li>
+      <li><span class="hand">6</span><div><b>It came with its own app</b><span class="t">We also built a timer app for building it, a version for Meta Ray-Ban Display glasses, and this website.</span></div></li>
+    </ul>
+  </div>
+  <figure class="polaroid">
+    <span class="tape" aria-hidden="true"></span>
+    <img src="/gingerbread-house/frostwick.jpg" width="883" height="900" alt="The finished gingerbread house, with icing icicles, a white lattice roof dotted with blue snowflake candies, red and green tree candies along the base and gold gingerbread-man candies on the walkway">
+    <p>ours. finished, frosted, ready to win.</p>
+  </figure>
+</div>
+<div class="wrap hero solo">
   <div class="sprinkles" aria-hidden="true" id="sprinkles"></div>
   <div>
-    <h1>A gingerbread house, <em>in under thirty minutes.</em></h1>
+    <h2 style="font-size:clamp(40px,7vw,76px)">Build one yourself, <em style="color:var(--gold)">in under thirty minutes.</em></h2>
     <span class="hand note">our plan takes 28. two to spare.</span>
     <p class="lede">A step-by-step app with a countdown for every step and a clock for the whole build. Bring a store kit or a box of graham crackers. It works on your phone, and on Meta Ray-Ban Display glasses.</p>
     <div class="cta">
@@ -102,11 +129,6 @@ footer .hand{font-size:34px;color:var(--icing)}
       <a class="btn" href="#glasses">On your glasses</a>
     </div>
   </div>
-  <figure class="polaroid">
-    <span class="tape" aria-hidden="true"></span>
-    <img src="/gingerbread-house/frostwick.jpg" width="883" height="900" alt="The finished gingerbread house, with icing icicles, a white lattice roof dotted with blue snowflake candies, red and green tree candies along the base and gold gingerbread-man candies on the walkway">
-    <p>the finished one. <a href="/gingerbread-house/story">read its story &rarr;</a></p>
-  </figure>
 </div>
 
 <section class="icing">
