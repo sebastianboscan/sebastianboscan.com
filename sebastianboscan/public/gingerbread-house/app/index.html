@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gingerbread house in 30</title>
+<meta name="claude:search" content="A step-by-step helper for building a gingerbread house in under 30 minutes, from a store kit or from graham crackers. You tick off supplies, then follow one step at a time with a countdown timer for each step and an overall 30-minute clock. A drawn gingerbread house on a warm brown band builds up as you go, with a plan of step times and fixes for common problems. Also known as a baking timer, holiday craft guide or gingerbread house instructions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1c0f07);--ink:light-dark(#3a1d0b,#fbeee1);--soft:light-dark(#7a4a2a,#d9b99c);
+--band:light-dark(#9a5426,#4e2a12);--bandink:#fff6ec;--card:light-dark(#fff7ef,#2a170c);--line:light-dark(#ecd6c2,#4a2c18);
+--red:#e0283c;--redink:#ffffff;--ok:light-dark(#1f7a4a,#6fd39d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+button{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+header.top{background:var(--band);color:var(--bandink);padding-block:18px 0}
+.titlerow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(30px,6vw,46px)}
+.seg{display:flex;background:rgba(0,0,0,.22);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:44px;font-weight:800;color:var(--bandink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bandink);color:#6b3511}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 28px;align-items:end;padding-top:14px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}}
+.clock{padding-bottom:22px}
+.clock .lab{font-weight:700;opacity:.9}
+.big{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(52px,13vw,84px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.of{font-weight:700;font-size:18px;opacity:.9}
+.track{height:12px;border-radius:99px;background:rgba(0,0,0,.25);overflow:hidden;margin:12px 0 6px;position:relative}
+.track i{display:block;height:100%;width:0;background:var(--bandink);border-radius:99px}
+.clock .note{font-size:15px;opacity:.92;min-height:1.5em}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{border:2px solid currentColor;background:transparent;border-radius:14px;min-height:48px;padding:0 18px;font-weight:800;cursor:pointer}
+.btn.main{background:var(--red);border-color:var(--red);color:var(--redink)}
+.btn.light{background:var(--bandink);border-color:var(--bandink);color:#6b3511}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+svg.house{width:100%;height:auto;display:block;max-height:330px}
+nav.links{background:var(--card);border-bottom:1px solid var(--line);position:relative}
+nav.links .wrap{display:flex;gap:6px;overflow-x:auto}
+nav.links a{flex:none;color:var(--ink);font-weight:800;text-decoration:none;padding:12px 10px;min-height:44px}
+section{padding-block:28px}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,5vw,38px)}
+.stepcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 28px}
+@media(max-width:760px){.stepcard{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-weight:800;color:var(--soft)}
+.stepcard h3{font-size:clamp(26px,5vw,34px);margin:6px 0 10px}
+.stepcard ol{margin:0;padding-left:1.3em}
+.stepcard li{margin:.35em 0}
+.tip{margin-top:14px;border-left:4px solid var(--red);padding:8px 12px;background:light-dark(#fff,#1c0f07);border-radius:0 12px 12px 0}
+.tip strong{color:var(--red)}
+.timer{display:flex;flex-direction:column;gap:6px;align-self:start}
+.timer .big{color:var(--ink)}
+.timer.up .big{color:var(--red)}
+.timer .track{background:var(--line)}
+.timer .track i{background:var(--red)}
+.timer .msg{font-weight:800;min-height:1.5em}
+.timer.up .msg{color:var(--red)}
+.nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:4px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.dots button{width:34px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button span{width:22px;height:8px;border-radius:9px;background:var(--line);display:block}
+.dots button.done span{background:var(--soft)}
+.dots button.cur span{background:var(--red);height:12px}
+.finish{text-align:left}
+.finish .big{color:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.sup{list-style:none;margin:14px 0 0;padding:0;columns:2 280px;column-gap:28px}
+.sup li{break-inside:avoid}
+.sup label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer;min-height:44px}
+.sup input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--red);margin-top:1px}
+.sup .q{display:block;color:var(--soft);font-size:15px}
+.sup input:checked+span{text-decoration:line-through;text-decoration-thickness:2px;opacity:.7}
+.count{font-weight:800;color:var(--soft)}
+.plan{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.plan button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:10px;align-items:center;border:0;background:none;text-align:left;padding:6px 0;min-height:44px;cursor:pointer}
+.plan .nm{font-weight:700;display:block}
+.plan .bar{display:block;height:10px;border-radius:9px;background:var(--soft);margin-top:4px}
+.plan .cur .bar{background:var(--red)}
+.plan .cur .nm{color:var(--red)}
+.plan .mn{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;font-weight:800;border-top:2px solid var(--line);margin-top:8px;padding-top:10px}
+figure{margin:0}
+figure img{width:100%;height:auto;border-radius:18px;display:block}
+figcaption{color:var(--soft);font-size:15px;margin-top:6px}
+.fixes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.fixes div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.fixes h3{font-size:20px;margin-bottom:6px}
+.fixes p{margin:0}
+.small{font-size:14px;color:var(--soft)}
+footer{background:var(--band);color:var(--bandink);padding-block:18px;font-size:15px}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg[hidden]{display:none}
+.dlg div{background:var(--bg);color:var(--ink);border-radius:20px;padding:20px;max-width:380px;width:100%}
+.dlg p{margin:0 0 14px;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .3s linear}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="titlerow">
+      <h1>Gingerbread house in 30</h1>
+      <div class="seg" role="group" aria-label="What you're building with">
+        <button type="button" id="m-kit" data-mode="kit" aria-pressed="true">Store kit</button>
+        <button type="button" id="m-graham" data-mode="graham" aria-pressed="false">Graham crackers</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="clock">
+        <div class="lab">Whole build</div>
+        <div class="big" id="ov">0:00</div>
+        <div class="of" id="ovOf">of 30:00</div>
+        <div class="track" aria-hidden="true"><i id="ovBar"></i></div>
+        <div class="note" id="ovNote">Plan: 28 minutes, with 2 to spare.</div>
+        <div class="row">
+          <button type="button" class="btn light" id="ovBtn">Start the build</button>
+          <button type="button" class="btn" id="resetAll">Start over</button>
+        </div>
+      </div>
+      <svg class="house" id="house" viewBox="0 0 360 260" role="img" aria-label="Drawing of your gingerbread house, which fills in as you finish steps"></svg>
+    </div>
+  </div>
+</header>
+<nav class="links" aria-label="Sections"><div class="wrap">
+  <a href="#build">Build</a><a href="#supplies">Supplies</a><a href="#plan">Plan</a><a href="#fixes">Fixes</a>
+</div></nav>
+
+<main>
+<section id="build"><div class="wrap">
+  <div class="stepcard" id="stepcard">
+    <div id="stepText"></div>
+    <div class="timer" id="timer">
+      <div class="kicker">This step</div>
+      <div class="big" id="stLeft">0:00</div>
+      <div class="track" aria-hidden="true"><i id="stBar"></i></div>
+      <div class="msg" id="stMsg" aria-live="polite"></div>
+      <div class="row">
+        <button type="button" class="btn main" id="stBtn">Start</button>
+        <button type="button" class="btn" id="stReset">Reset step</button>
+      </div>
+      <div class="nav">
+        <button type="button" class="btn" id="prev">Back</button>
+        <button type="button" class="btn main" id="next">Next step</button>
+      </div>
+    </div>
+  </div>
+  <div class="dots" id="dots" aria-label="Steps"></div>
+</div></section>
+
+<section id="supplies"><div class="wrap">
+  <h2>Supplies</h2>
+  <p class="count" id="supCount"></p>
+  <ul class="sup" id="supList"></ul>
+</div></section>
+
+<section id="plan"><div class="wrap cols">
+  <div>
+    <h2>The 28-minute plan</h2>
+    <p class="small">Tap a step to jump to it.</p>
+    <ul class="plan" id="planList"></ul>
+    <div class="total"><span>Total</span><span id="planTotal"></span></div>
+  </div>
+  <figure>
+    <img src="/gingerbread-house/house.jpg" width="698" height="720" alt="A store-kit gingerbread house with walls and roof iced together on its gingerbread base, ready for candy">
+    <figcaption>A kit house with its walls and roof up, ready for candy.</figcaption>
+  </figure>
+</div></section>
+
+<section id="fixes"><div class="wrap">
+  <h2>Quick fixes</h2>
+  <div class="fixes" id="fixList"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><a href="/gingerbread-house" style="color:inherit;font-weight:800">About this app</a> · <a href="/display-app/gingerbread-house" style="color:inherit;font-weight:800">Glasses version</a><br>Progress is saved on this device only. Graham crackers contain wheat, and many brands contain honey, which isn't safe for babies under 1. Candy melts and many candies contain milk or soy, so check labels for allergies.</div></footer>
+
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgText">
+  <div>
+    <p id="dlgText"></p>
+    <div class="row">
+      <button type="button" class="btn main" id="dlgYes">Start over</button>
+      <button type="button" class="btn" id="dlgNo">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const GOAL = 30;
+const PLANS = {
+  kit: {
+    label: "Store kit",
+    show: { walls: 2, roof: 5, candy: 7, snow: 8 },
+    supplies: [
+      ["Gingerbread house kit", "Pre-baked walls, roof and base, plus its icing and candy"],
+      ["A tray, plate or cutting board", "To carry the house, if the kit has no base"],
+      ["Scissors", "To snip the icing bag"],
+      ["2 or 3 cans or mugs", "To prop walls and roof while the icing firms"],
+      ["Paper towels", "For sticky fingers and drips"],
+      ["Extra candy (optional)", "Gumdrops, mini candy canes, sprinkles"],
+      ["Shredded coconut or powdered sugar (optional)", "For snow"]
+    ],
+    steps: [
+      { t: "Set out the pieces", m: 2, d: [
+        "Open the kit and lay every piece flat.",
+        "Find the front and back walls (one has a door), the two side walls and the two roof pieces.",
+        "Put the base on your tray and keep the cans close."],
+        tip: "If a piece arrived cracked, ice the crack from the back and use it as a back wall." },
+      { t: "Get the icing ready", m: 2, d: [
+        "If your kit has an icing pouch, knead it in your hands for about 1 minute until smooth.",
+        "Snip about ⅛ inch (3 mm) off the tip.",
+        "If your kit has icing mix instead, stir it with water exactly as the box says, until it's thick like toothpaste."],
+        tip: "Icing that drips off the bag tip is too runny. Kneading longer usually fixes a pouch." },
+      { t: "Stand up the first corner", m: 4, d: [
+        "Pipe a thick line of icing on the base where the front wall will stand.",
+        "Stand the front wall in it.",
+        "Ice the bottom and one side edge of a side wall, then press it against the front wall at a right angle.",
+        "Hold both for 1 minute, then prop them with cans."],
+        tip: "Thick lines hold better than thin ones. Wipe extra icing off later, not now." },
+      { t: "Close the box", m: 4, d: [
+        "Add the back wall and the second side wall the same way, icing the bottom and every edge that touches another wall.",
+        "Pipe a line down each inside corner for extra strength.",
+        "Prop the walls with cans."],
+        tip: "If a wall leans out, push it back gently and hold it a little longer." },
+      { t: "Let the walls set", m: 5, d: [
+        "Hands off while the icing firms up.",
+        "Sort your candy into piles while you wait.",
+        "Before the roof, touch the top of a wall lightly. If it moves, wait 1 or 2 more minutes."],
+        tip: "The roof is the heaviest part, so this wait is what keeps it from sliding." },
+      { t: "Put the roof on", m: 4, d: [
+        "Pipe icing along the top edges of all four walls.",
+        "Set one roof piece on so it overhangs evenly, and hold it for 1 minute.",
+        "Set the second piece on, pipe a thick line along the peak where they meet, and hold both for 1 minute.",
+        "Prop the low edges with cans, and leave the cans in place until you finish."],
+        tip: "Hold the roof pieces together at the peak, not at the bottom edge." },
+      { t: "Let the roof set", m: 3, d: [
+        "Hands off for 3 minutes.",
+        "Plan where the candy goes: roof rows, the door, the corners."],
+        tip: "If the roof creeps down, prop it again and add icing under the low edge." },
+      { t: "Decorate", m: 3, d: [
+        "Pipe a dot of icing where each candy goes, then press the candy on.",
+        "Try gumdrops along the peak, a candy outline around the door and candy canes at the corners.",
+        "Work on the walls first, then the roof. Leave the props in place and press gently."],
+        tip: "Kit icing keeps firming for about an hour, so light pressure keeps the roof from sliding." },
+      { t: "Snow and finish", m: 1, d: [
+        "Pipe short drips along the roof edges for icicles.",
+        "Dot icing on the base and sprinkle coconut or powdered sugar for snow.",
+        "Leave it in place for about an hour before you move it, so the icing hardens."],
+        tip: "Done is better than perfect. Take a picture now." }
+    ]
+  },
+  graham: {
+    label: "Graham crackers",
+    show: { walls: 3, roof: 5, candy: 7, snow: 8 },
+    supplies: [
+      ["Graham crackers", "1 box (about 14 oz). You need 5 whole sheets, plus spares"],
+      ["Candy melts, any color", "1 bag (10 to 12 oz). This is the glue; you'll use about 1 cup"],
+      ["Powdered sugar", "1 cup (120 g), for the decorating icing"],
+      ["Milk or water", "About 1 tablespoon"],
+      ["A plate or a piece of cardboard covered in foil", "About 8 by 10 inches, for the base"],
+      ["Microwave-safe bowl, small bowl and spoons", "Dry ones: water makes candy melts seize"],
+      ["2 zip-top sandwich bags and scissors", "For piping glue and icing"],
+      ["2 or 3 cans or mugs", "To prop the roof"],
+      ["Candy", "Gumdrops, mini candy canes, M&Ms, small pretzels"],
+      ["Shredded coconut or extra powdered sugar (optional)", "For snow"]
+    ],
+    steps: [
+      { t: "Set up the base", m: 2, d: [
+        "Cover your plate or cardboard with foil.",
+        "Pick 5 whole graham sheets with no cracks.",
+        "Snap 1 sheet in half along its center line to make 2 squares: the front and back walls.",
+        "The other 4 whole sheets are the 2 side walls and the 2 roof pieces."],
+        tip: "Snap on the line over a table edge for a clean break. Keep spares close." },
+      { t: "Stir the decorating icing", m: 2, d: [
+        "Put 1 cup (120 g) powdered sugar in the small bowl.",
+        "Add 1 tablespoon milk or water and stir hard.",
+        "Add more, ½ teaspoon at a time, until it's thick like toothpaste and holds a peak.",
+        "Spoon it into a zip-top bag. Don't snip it yet."],
+        tip: "Too runny? Stir in 1 tablespoon more powdered sugar. Too stiff to squeeze? Add ¼ teaspoon milk." },
+      { t: "Melt the glue", m: 3, d: [
+        "Put 1 cup candy melts in the microwave-safe bowl.",
+        "Microwave at 50% power for 1 minute, then stir.",
+        "Keep heating at 50% power in 30-second bursts, stirring after each, until smooth.",
+        "Spoon it into the second bag and snip a small corner, about ⅛ inch (3 mm)."],
+        tip: "A grown-up should handle the hot bowl. Stop heating while a few lumps remain and stir them smooth; overheated melts turn thick and grainy." },
+      { t: "Raise the walls", m: 5, d: [
+        "Pipe a thick line of glue on the base and stand a whole sheet in it, long edge down. Hold 30 seconds.",
+        "Ice the bottom and both side edges of a square and set it at one end, touching the side wall. Hold 30 seconds.",
+        "Do the same with the other square at the far end.",
+        "Glue the second whole sheet in place to close the box."],
+        tip: "If a wall slides, the glue is too thin. Wait 30 to 60 seconds for it to thicken, then try again." },
+      { t: "Let the walls set", m: 4, d: [
+        "Pipe a line of glue down each inside corner.",
+        "Then leave it alone. Slide it into the fridge if it fits; it sets faster there.",
+        "Unwrap your candy while you wait."],
+        tip: "If the glue in the bag stiffens, squeeze it back into the bowl and warm it 15 seconds at 50% power." },
+      { t: "Put the roof on", m: 4, d: [
+        "Pipe glue along the top edge of one side wall.",
+        "Lay a roof sheet on it, long edge along the wall, and tilt it up toward the middle.",
+        "Do the same on the other side so the two sheets meet in a peak.",
+        "Pipe glue along the peak and hold both sheets together for 1 minute. Prop the low edges with cans if they slide."],
+        tip: "The ends of the roof stay open, like a tent. You'll cover them with icing or candy." },
+      { t: "Let the roof set", m: 3, d: [
+        "Hands off. Fridge again if it fits.",
+        "Snip a small corner off the icing bag.",
+        "Set out the candy by type."],
+        tip: "If the roof creeps down, prop it again and add glue under the low edge." },
+      { t: "Decorate", m: 3, d: [
+        "Pipe a dot of icing where each candy goes, then press the candy on.",
+        "Try gumdrops along the peak, a pretzel door and candy canes at the corners.",
+        "Pipe icing across the open triangle at each end, or cover it with a big candy."],
+        tip: "Big candies cover more in less time." },
+      { t: "Snow and finish", m: 2, d: [
+        "Pipe short drips along the roof edges for icicles.",
+        "Dot icing on the base and sprinkle coconut or powdered sugar for snow.",
+        "The icing firms up in about an hour, so move the house gently until then."],
+        tip: "Done is better than perfect. Take a picture now." }
+    ]
+  }
+};
+const FIXES = [
+  ["Walls slide or tip", "Use thicker lines of icing or glue and hold each wall a little longer. Prop with cans and give it a minute in the fridge if it fits."],
+  ["Icing too runny", "Stir in powdered sugar 1 tablespoon at a time until it holds a peak. A kit pouch usually firms up with more kneading."],
+  ["Icing too stiff to squeeze", "Add milk or water ¼ teaspoon at a time and stir well."],
+  ["Candy melts went thick or grainy", "They got too hot or touched water. Start a fresh small batch in a dry bowl at 50% power."],
+  ["Roof keeps sliding", "Let the walls set longer first. Then hold the two roof pieces together at the peak and prop the low edges."],
+  ["A piece cracked", "Glue it from the back, or use a spare. A candy over the crack hides it."],
+  ["Running out of time", "Skip the snow and decorate one side. Big candies cover the most."],
+  ["Using white chocolate chips as glue", "They work, but set more slowly. Chill the house for 5 minutes at each wait, which can push you past 30 minutes."]
+];
+
+const $ = id => document.getElementById(id);
+const KEY = "gingerbread30-v1";
+const now = () => Date.now();
+const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+
+let S;
+function fresh(mode) {
+  const st = PLANS[mode].steps;
+  return { mode, step: 0, done: false, sup: (S && S.sup) || { kit: {}, graham: {} },
+    st: { run: false, end: 0, rem: st[0].m * 60000 }, ov: { run: false, t0: 0, acc: 0 }, beeped: false, final: 0 };
+}
+function valid(d) {
+  return d && PLANS[d.mode] && Number.isInteger(d.step) && d.step >= 0 && d.step < PLANS[d.mode].steps.length && d.st && d.ov;
+}
+const plan = () => PLANS[S.mode];
+const dur = i => plan().steps[i].m * 60000;
+const stepLeft = () => S.st.run ? Math.max(0, S.st.end - now()) : S.st.rem;
+const ovElapsed = () => S.ov.acc + (S.ov.run ? now() - S.ov.t0 : 0);
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+
+let actx = null;
+function unlockAudio() {
+  try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch (e) { actx = null; }
+}
+function beep() {
+  if (!actx) return;
+  try {
+    [0, 0.25, 0.5].forEach(off => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + off;
+      o.frequency.value = 880; o.type = "sine";
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.2);
+    });
+  } catch (e) {}
+}
+
+function startOv() { if (!S.ov.run && !S.done) { S.ov.run = true; S.ov.t0 = now(); } }
+function pauseOv() { if (S.ov.run) { S.ov.acc += now() - S.ov.t0; S.ov.run = false; } }
+function startStep() {
+  unlockAudio();
+  if (S.done) return;
+  if (S.st.rem <= 0 && !S.st.run) return;
+  if (!S.st.run) { S.st.end = now() + S.st.rem; S.st.run = true; }
+  startOv();
+}
+function pauseStep() { if (S.st.run) { S.st.rem = Math.max(0, S.st.end - now()); S.st.run = false; } }
+function resetStep() { S.st = { run: false, end: 0, rem: dur(S.step) }; S.beeped = false; }
+function go(i) {
+  S.done = false;
+  S.step = i;
+  const run = S.ov.run;
+  S.st = { run, end: now() + dur(i), rem: dur(i) };
+  S.beeped = false;
+}
+function finish() {
+  pauseStep();
+  pauseOv();
+  S.final = ovElapsed();
+  S.done = true;
+}
+
+// Drawing
+function P(m, u, v) { return [m[4] + u * m[0] + v * m[2], m[5] + u * m[1] + v * m[3]].map(n => n.toFixed(1)).join(","); }
+function poly(m, pts, attrs) { return `<polygon points="${pts.map(p => P(m, p[0], p[1])).join(" ")}" ${attrs}/>`; }
+const FRONT = [70, 20, 0, 70, 100, 130], SIDE = [110, -30, 0, 70, 170, 150], ROOF = [110, -30, 45, 72, 135, 82];
+const UNIT = [[0, 0], [1, 0], [1, 1], [0, 1]];
+function drawHouse() {
+  const p = plan(), k = S.done ? 99 : S.step, sh = p.show, g = S.mode === "graham";
+  const wall = "#cf8a4b", wallD = "#a9672f", roofC = "#c27a3c", edge = "#7a3f17";
+  let s = `<defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f3f5"/><stop offset="1" stop-color="#b9c0c8"/></linearGradient></defs>`;
+  s += `<ellipse cx="185" cy="236" rx="160" ry="16" fill="#000" opacity=".18"/>`;
+  s += g ? `<polygon points="30,205 185,248 345,200 190,160" fill="url(#foil)" stroke="#8d96a0" stroke-width="1.5"/>`
+         : `<polygon points="30,205 185,248 345,200 190,160" fill="#c47f40" stroke="${edge}" stroke-width="2"/><polygon points="30,205 185,248 185,256 30,213" fill="#9b5a25"/><polygon points="185,248 345,200 345,208 185,256" fill="#87491b"/>`;
+  if (k >= sh.walls) {
+    s += `<polygon points="100,200 170,220 280,190 300,196 172,232 92,206" fill="#000" opacity=".15"/>`;
+    s += poly(FRONT, UNIT, `fill="${wall}" stroke="${edge}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"`);
+    s += poly(SIDE, UNIT, `fill="${wallD}" stroke="${edge}" stroke-width="2" stroke-linejoin="round"`);
+    if (g) {
+      for (const [m, n] of [[FRONT, 2], [SIDE, 4]]) for (let i = 1; i <= n; i++) for (let j = 1; j <= 3; j++) {
+        const [x, y] = P(m, i / (n + 1), j / 4).split(",");
+        s += `<circle cx="${x}" cy="${y}" r="1.6" fill="${edge}" opacity=".45"/>`;
+      }
+      s += `<polyline points="${P(SIDE, .5, 0)} ${P(SIDE, .5, 1)}" stroke="${edge}" stroke-width="1.5" opacity=".5" stroke-dasharray="3 3"/>`;
+    } else {
+      s += `<path d="M${P(FRONT, .33, 1)} L${P(FRONT, .33, .55)} Q${P(FRONT, .5, .3)} ${P(FRONT, .67, .55)} L${P(FRONT, .67, 1)}" fill="${wallD}" stroke="${edge}" stroke-width="2"/>`;
+    }
+  }
+  if (k >= sh.roof) {
+    s += `<polygon points="100,130 135,88 170,150" fill="${g ? "#5b2d10" : wall}" stroke="${edge}" stroke-width="2" stroke-linejoin="round"/>`;
+    s += `<polygon points="135,82 88,136 96,141 135,94" fill="${roofC}" stroke="${edge}" stroke-width="2" stroke-linejoin="round"/>`;
+    s += poly(ROOF, UNIT, `fill="${roofC}" stroke="${edge}" stroke-width="2" stroke-linejoin="round"`);
+    s += `<polyline points="${P(ROOF, 0, .04)} ${P(ROOF, 1, .04)}" stroke="#e7a467" stroke-width="3" stroke-linecap="round"/>`;
+    s += `<polygon points="${P(ROOF, 0, 1)} ${P(ROOF, 1, 1)} ${P(ROOF, 1, 1.07)} ${P(ROOF, 0, 1.07)}" fill="#8d4c1d"/>`;
+    if (g) for (let i = 1; i <= 4; i++) for (let j = 1; j <= 2; j++) {
+      const [x, y] = P(ROOF, i / 5, j / 3).split(",");
+      s += `<circle cx="${x}" cy="${y}" r="1.6" fill="${edge}" opacity=".45"/>`;
+    }
+  }
+  if (k >= sh.candy) {
+    const cols = ["#e0283c", "#2e9e5b", "#f5c400", "#7b3fe4", "#ff7a00"];
+    for (let i = 0; i < 6; i++) {
+      const [x, y] = P(ROOF, .08 + i * .168, 0).split(",").map(Number);
+      s += `<path d="M${x - 7},${y + 2} Q${x},${y - 14} ${x + 7},${y + 2} Z" fill="${cols[i % 5]}" stroke="#00000033"/>`;
+    }
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 5; i++) {
+      const [x, y] = P(ROOF, .14 + i * .18, .42 + r * .3).split(",");
+      s += `<circle cx="${x}" cy="${y}" r="4.5" fill="${cols[(i + r * 2) % 5]}" stroke="#fff" stroke-width="1"/>`;
+    }
+    for (const u of [.12, .62]) s += poly(SIDE, [[u, .22], [u + .24, .22], [u + .24, .55], [u, .55]], `fill="#ffe7a8" stroke="#fff" stroke-width="3"`);
+    for (const [x, y] of [[104, 198], [176, 216]]) s += `<path d="M${x},${y} L${x},${y - 44} q0,-10 9,-10 q9,0 9,8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M${x},${y} L${x},${y - 44} q0,-10 9,-10 q9,0 9,8" fill="none" stroke="#e0283c" stroke-width="5" stroke-dasharray="5 6" stroke-linecap="round"/>`;
+  }
+  if (k >= sh.snow) {
+    let d = `M${P(ROOF, 0, 1.03)}`;
+    for (let i = 1; i <= 10; i++) { d += ` L${P(ROOF, (i - .5) / 10, 1.03 + (i % 2 ? .2 : .1))} L${P(ROOF, i / 10, 1.03)}`; }
+    s += `<path d="${d}" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`;
+    s += `<polyline points="${P(ROOF, 0, 0)} ${P(ROOF, 1, 0)}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;
+    for (const [x, y, r] of [[60, 206, 14], [250, 214, 16], [312, 202, 12], [140, 228, 10]]) s += `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .4}" fill="#fff"/>`;
+  }
+  $("house").innerHTML = s;
+}
+
+// Rendering
+function renderStep() {
+  const p = plan(), n = p.steps.length;
+  if (S.done) {
+    const t = S.final, under = t <= GOAL * 60000;
+    $("stepText").innerHTML = `<div class="finish"><div class="kicker">Finished</div><h3>${under ? "Built in under 30 minutes" : "Built, and it looks great"}</h3>
+      <p>Your time: <strong>${fmt(t)}</strong>${under ? `, with ${fmt(GOAL * 60000 - t)} to spare.` : "."}</p>
+      <p>Leave the house in place for about an hour so the icing hardens before you move it.</p></div>`;
+  } else {
+    const s = p.steps[S.step];
+    $("stepText").innerHTML = `<div class="kicker">Step ${S.step + 1} of ${n} · ${s.m} min</div><h3>${s.t}</h3>
+      <ol>${s.d.map(x => `<li>${x}</li>`).join("")}</ol><div class="tip"><strong>Tip:</strong> ${s.tip}</div>`;
+  }
+  $("timer").hidden = false;
+  $("stBtn").disabled = S.done;
+  $("stReset").disabled = S.done;
+  $("prev").disabled = !S.done && S.step === 0;
+  $("next").textContent = S.done ? "Build again" : S.step === n - 1 ? "Finish" : "Next step";
+  $("dots").innerHTML = p.steps.map((s, i) => `<button type="button" data-go="${i}" class="${i === S.step && !S.done ? "cur" : i < S.step || S.done ? "done" : ""}" aria-label="Step ${i + 1}: ${s.t}"${i === S.step && !S.done ? ' aria-current="step"' : ""}><span></span></button>`).join("");
+  $("planList").innerHTML = p.steps.map((s, i) => `<li><button type="button" data-go="${i}" class="${i === S.step && !S.done ? "cur" : ""}"><span><span class="nm">${i + 1}. ${s.t}</span><span class="bar" style="width:${(s.m / 5 * 100).toFixed(0)}%"></span></span><span class="mn">${s.m} min</span></button></li>`).join("");
+  const total = p.steps.reduce((a, s) => a + s.m, 0);
+  $("planTotal").textContent = `${total} min`;
+  $("ovNote").dataset.plan = `Plan: ${total} minutes, with ${GOAL - total} to spare.`;
+}
+function renderSupplies() {
+  const p = plan(), box = S.sup[S.mode];
+  $("supList").innerHTML = p.supplies.map((x, i) => `<li><label><input type="checkbox" id="sup-${S.mode}-${i}" data-sup="${i}"${box[i] ? " checked" : ""}><span>${x[0]}<span class="q">${x[1]}</span></span></label></li>`).join("");
+  supCount();
+}
+function supCount() {
+  const p = plan(), box = S.sup[S.mode], have = p.supplies.filter((x, i) => box[i]).length;
+  $("supCount").textContent = have === p.supplies.length ? `All ${have} supplies ready.` : `${have} of ${p.supplies.length} ready.`;
+}
+function renderMode() {
+  for (const b of document.querySelectorAll(".seg button")) b.setAttribute("aria-pressed", String(b.dataset.mode === S.mode));
+}
+function render() { renderMode(); renderStep(); renderSupplies(); drawHouse(); tick(); }
+
+let lock = null;
+function wake() {
+  const want = S.ov.run && !S.done && document.visibilityState === "visible";
+  try {
+    if (want && !lock && navigator.wakeLock) { lock = "pending"; navigator.wakeLock.request("screen").then(l => { lock = l; l.addEventListener("release", () => { lock = null; }); }, () => { lock = null; }); }
+    else if (!want && lock && lock !== "pending") { lock.release().catch(() => {}); lock = null; }
+  } catch (e) { lock = null; }
+}
+function tick() {
+  const left = stepLeft(), el = ovElapsed(), d = dur(S.step);
+  if (S.st.run && left <= 0) {
+    S.st.run = false; S.st.rem = 0;
+    if (!S.beeped) { S.beeped = true; beep(); }
+    save();
+  }
+  $("stLeft").textContent = S.done ? "0:00" : fmt(left);
+  $("stBar").style.width = S.done ? "100%" : ((1 - left / d) * 100).toFixed(1) + "%";
+  const up = !S.done && left <= 0;
+  $("timer").classList.toggle("up", up);
+  $("stMsg").textContent = S.done ? "" : up ? "Time's up. Tap Next step when you're ready." : S.st.run ? "Running" : left < d ? "Paused" : "Ready when you are";
+  $("stBtn").textContent = S.st.run ? "Pause" : left < d && left > 0 ? "Resume" : "Start";
+  if (!S.done) $("stBtn").disabled = left <= 0;
+  const shown = S.done ? S.final : el;
+  $("ov").textContent = fmt(shown);
+  const over = shown > GOAL * 60000;
+  $("ovOf").textContent = over ? `${fmt(shown - GOAL * 60000)} over 30:00` : "of 30:00";
+  $("ovBar").style.width = Math.min(100, shown / (GOAL * 600)).toFixed(1) + "%";
+  $("ovBtn").textContent = S.done ? "Finished" : S.ov.run ? "Pause everything" : el > 0 ? "Resume" : "Start the build";
+  $("ovBtn").disabled = S.done;
+  wake();
+  $("ovNote").textContent = S.done ? `Finished in ${fmt(S.final)}.` : S.ov.run ? `Step ${S.step + 1} of ${plan().steps.length} is on.` : el > 0 ? "Paused." : $("ovNote").dataset.plan || "";
+}
+
+// Dialog
+let onYes = null, opener = null;
+function ask(text, yes, fn) { opener = document.activeElement; $("dlgText").textContent = text; $("dlgYes").textContent = yes; onYes = fn; $("dlg").hidden = false; $("dlgNo").focus(); }
+function closeDlg() { $("dlg").hidden = true; onYes = null; if (opener && opener.focus) opener.focus(); opener = null; }
+$("dlgNo").addEventListener("click", closeDlg);
+$("dlgYes").addEventListener("click", () => { const f = onYes; closeDlg(); if (f) f(); });
+$("dlg").addEventListener("click", e => { if (e.target === $("dlg")) closeDlg(); });
+document.addEventListener("keydown", e => {
+  if ($("dlg").hidden) return;
+  if (e.key === "Escape") closeDlg();
+  else if (e.key === "Tab") { e.preventDefault(); (document.activeElement === $("dlgYes") ? $("dlgNo") : $("dlgYes")).focus(); }
+});
+
+// Events
+const started = () => S.step > 0 || ovElapsed() > 0 || S.done;
+for (const b of document.querySelectorAll(".seg button")) b.addEventListener("click", () => {
+  const m = b.dataset.mode;
+  if (m === S.mode) return;
+  const sw = () => { S = fresh(m); save(); render(); };
+  if (started()) ask(`Switch to ${PLANS[m].label}? Your build timer and step start over. Ticked supplies stay.`, "Switch", sw); else sw();
+});
+$("ovBtn").addEventListener("click", () => {
+  unlockAudio();
+  if (S.ov.run) { pauseOv(); pauseStep(); }
+  else { startOv(); if (S.st.rem > 0 && !S.st.run) startStep(); }
+  save(); tick();
+});
+$("resetAll").addEventListener("click", () => ask("Start the whole build over? Ticked supplies stay.", "Start over", () => { S = fresh(S.mode); save(); render(); }));
+$("stBtn").addEventListener("click", () => { if (S.st.run) pauseStep(); else startStep(); save(); tick(); });
+$("stReset").addEventListener("click", () => { resetStep(); save(); tick(); });
+$("prev").addEventListener("click", () => {
+  if (S.done) { S.done = false; S.ov.acc = S.final; go(plan().steps.length - 1); S.st.run = false; }
+  else if (S.step > 0) go(S.step - 1);
+  save(); render();
+});
+$("next").addEventListener("click", () => {
+  unlockAudio();
+  if (S.done) { S = fresh(S.mode); }
+  else if (S.step === plan().steps.length - 1) finish();
+  else go(S.step + 1);
+  save(); render();
+  if (!S.done) $("stepcard").scrollIntoView({ block: "nearest" });
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-go]");
+  if (!b) return;
+  go(Number(b.dataset.go)); save(); render();
+  if (b.closest("#planList")) $("build").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
+$("supList").addEventListener("change", e => {
+  const i = e.target.dataset.sup;
+  if (i == null) return;
+  S.sup[S.mode][i] = e.target.checked;
+  save(); supCount();
+});
+
+$("fixList").innerHTML = FIXES.map(f => `<div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join("");
+addEventListener("claude:export", e => {
+  try { e.detail.setRows("#planList", plan().steps.map((s, i) => ({ Step: `${i + 1}. ${s.t}`, Minutes: String(s.m), Instructions: s.d.join(" "), Tip: s.tip }))); } catch (err) {}
+});
+
+function start(d) {
+  let saved = null;
+  if (valid(d)) saved = d;
+  else { try { const raw = localStorage.getItem(KEY); const p = raw && JSON.parse(raw); if (valid(p)) saved = p; } catch (e) {} }
+  S = saved ? Object.assign(fresh(saved.mode), saved) : fresh("kit");
+  if (!S.sup || !S.sup.kit || !S.sup.graham) S.sup = { kit: {}, graham: {} };
+  render();
+  setInterval(tick, 250);
+  document.addEventListener("visibilitychange", tick);
+  try { window.claude?.hot?.snapshot?.(() => S); } catch (e) {}
+}
+const hot = window.claude?.hot;
+if (hot && hot.ready) hot.ready(start); else start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
